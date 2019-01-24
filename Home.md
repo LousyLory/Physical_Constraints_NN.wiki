@@ -7,7 +7,19 @@ This project explores the effects of adding physical effects to a neural network
 
 ----
 
-<h3>Original configuration</h3>
+<h3>Original network</h3>
+
+The original output of the initial layer before any non-linearity is given as:
+
+$f(x,W,b) = x'*W' + b.$
+
+The fully connected weights of a trained network is shown below. Notice the almost duplicate filters. This occurs because the network is over-parameterized. 
+
+![image1](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/model1_modified_0.0W1.png).
+
+The training and loss plots are shown below:
+
+![image2](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/train_accuracy_plot_modified_0.0.png).
 
 ----
 
@@ -21,18 +33,15 @@ $f(x,W,b) = x'*W' + b + \alpha * L_1,$
 
 where $\alpha \in [0,1]$. Thus only the forward pass is affected. The results for comparison are:
 
-1. For $\alpha$ == 0, the network is in its default form. The resultant fully connected filters are: ![image1](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/model1_modified_0.0W1.png).
+1. For $\alpha$ == 0.5, the network starts to show a bias towards regional learning. Although one might notice the introduction of some random filter weights. The resultant fully connected filters are: ![image3](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/model1_modified_0.5W1.png).
 
-2. For $\alpha$ == 0.5, the network starts to show a bias towards regional learning. Although one might notice the introduction of some random filter weights. The resultant fully connected filters are: ![image2](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/model1_modified_0.5W1.png).
+2. For $\alpha$ == 0.9, the network shows strong bias towards regional grouping of filters. The number of random filter weights have increased considerably. The resultant fully connected filters are: ![image4](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/model1_modified_0.9W1.png).
 
-3. For $\alpha$ == 0.9, the network shows strong bias towards regional grouping of filters. The number of random filter weights have increased considerably. The resultant fully connected filters are: ![image3](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/model1_modified_0.9W1.png).
+The plots for training and validation for each (1 and 2) are shown in the following figure respectively:
 
-The plots for training and validation for each (1 through 3) are shown in the following figure respectively:
-1. ![image4](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/train_accuracy_plot_modified_0.0.png).
+1. ![image5](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/train_accuracy_plot_modified_0.5.png).
 
-2. ![image5](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/train_accuracy_plot_modified_0.5.png).
-
-3. ![image6](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/train_accuracy_plot_modified_0.9.png).
+2. ![image6](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/train_accuracy_plot_modified_0.9.png).
 
 (b) Here we switch the distance function from $L_1$ to $L_2$ (Euclidean). The results isn't tat interesting as we can see that the zonal clustering of the filters do not exist. Results for different mixing parameters are shown below:
 
@@ -42,6 +51,6 @@ The plots for training and validation for each (1 through 3) are shown in the fo
 
 Train and Loss plots for the above are shown below:
 
-2. ![image5](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/train_accuracy_plot_modified_L2_0.5.png).
+1. ![image9](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/train_accuracy_plot_modified_L2_0.5.png).
 
-3. ![image6](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/train_accuracy_plot_modified_L2_0.9.png).
+2. ![image10](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/train_accuracy_plot_modified_L2_0.9.png).
