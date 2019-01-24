@@ -4,6 +4,7 @@ This project explores the effects of adding physical effects to a neural network
 
 (a) Spatial constraint,
 (b) Energy constraint.
+
 ----
 
 For now we shall be looking into using *spatial constraint* to induce a *bias* in learning. Several methods can be used to perform such operation. Following are the theory and associated experiments performed:
