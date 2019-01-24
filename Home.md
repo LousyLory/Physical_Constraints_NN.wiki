@@ -7,9 +7,11 @@ This project explores the effects of adding physical effects to a neural network
 
 ----
 
-For now we shall be looking into using *spatial constraint* to induce a *bias* in learning. Several methods can be used to perform such operation. Following are the theory and associated experiments performed:
+###Spatial constraint
 
-(a) Define the network function as: 
+In this section, we shall be looking into using *spatial constraint* to induce a *bias* in learning. Several methods can be used to perform such operation. Following are the theory and associated experiments performed:
+
+(a) Each filter is assigned a position in the co-ordinate system. We construct this for now using uniform spacing between the filters centered at (0,0). For example let us have 5 filters. The co-ordinates of each filter will be (0,-1), (-1,0), (0,0), (1,0), (1,1). Define L_1 as the *hamming distance* of each filter from (0,0). Define the loss function as: 
 
 $f(x,W,b) = x'*W' + b + \alpha * L_1.$
 
