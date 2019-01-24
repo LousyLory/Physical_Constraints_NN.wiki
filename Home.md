@@ -7,15 +7,15 @@ This project explores the effects of adding physical effects to a neural network
 
 ----
 
-###Spatial constraint
+<h3>Spatial constraint</h3>
 
 In this section, we shall be looking into using *spatial constraint* to induce a *bias* in learning. Several methods can be used to perform such operation. Following are the theory and associated experiments performed:
 
 (a) Each filter is assigned a position in the co-ordinate system. We construct this for now using uniform spacing between the filters centered at (0,0). For example let us have 5 filters. The co-ordinates of each filter will be (0,-1), (-1,0), (0,0), (1,0), (1,1). Define L_1 as the *hamming distance* of each filter from (0,0). Define the loss function as: 
 
-$f(x,W,b) = x'*W' + b + \alpha * L_1.$
+$f(x,W,b) = x'*W' + b + \alpha * L_1,$
 
-Thus only the forward pass is affected. The results for comparison are:
+where $\alpha \in [0,1]$. Thus only the forward pass is affected. The results for comparison are:
               1. For $\alpha$ == 0, the network is in its default form. The resultant fully connected filters are: ![image1](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/model1_modified_0.0W1.png).
               2. For $\alpha$ == 0.5, the network starts to show a bias towards regional learning. Although one might notice the introduction of some random filter weights. The resultant fully connected filters are: ![image2](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/model1_modified_0.5W1.png).
               3. For $\alpha$ == 0.9, the network shows strong bias towards regional learning. The number of random filter weights have increased considerably. The resultant fully connected filters are: ![image3](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/model1_modified_0.9W1.png).
