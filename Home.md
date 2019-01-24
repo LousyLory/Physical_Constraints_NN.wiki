@@ -7,6 +7,10 @@ This project explores the effects of adding physical effects to a neural network
 
 ----
 
+<h3>Original configuration</h3>
+
+----
+
 <h3>Spatial constraint</h3>
 
 In this section, we shall be looking into using *spatial constraint* to induce a *bias* in learning. Several methods can be used to perform such operation. Following are the theory and associated experiments performed:
@@ -29,3 +33,15 @@ The plots for training and validation for each (1 through 3) are shown in the fo
 2. ![image5](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/train_accuracy_plot_modified_0.5.png).
 
 3. ![image6](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/train_accuracy_plot_modified_0.9.png).
+
+(b) Here we switch the distance function from $L_1$ to $L_2$ (Euclidean). The results isn't tat interesting as we can see that the zonal clustering of the filters do not exist. Results for different mixing parameters are shown below:
+
+1. Using $\alpha == 0.5$: ![image7](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/model1_modified_L2_0.5W1.png).
+
+2. Using $\alpha == 0.9$: ![image8](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/model1_modified_L2_0.9W1.png).
+
+Train and Loss plots for the above are shown below:
+
+2. ![image5](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/train_accuracy_plot_modified_L2_0.5.png).
+
+3. ![image6](https://github.com/LousyLory/Physical_Constraints_NN/blob/master/outputs/train_accuracy_plot_modified_L2_0.9.png).
